@@ -1,26 +1,26 @@
 import adapters, {
-	buildParameterDeclaration,
 	buildOptionLine,
+	buildParameterDeclaration,
 	createCommand,
 	createOption,
 	createPositional,
-	selectOptionNames
-} from './adapters.mjs';
+	selectOptionNames 
+} from "./adapters.mjs"
 export {
-	buildParameterDeclaration,
 	buildOptionLine,
+	buildParameterDeclaration,
 	createCommand,
 	createOption,
 	createPositional,
 	selectOptionNames,
 	adapters
-};
+}
 export default {
-	buildParameterDeclaration,
 	buildOptionLine,
+	buildParameterDeclaration,
 	createCommand,
 	createOption,
 	createPositional,
 	selectOptionNames,
 	adapters
-};
+}

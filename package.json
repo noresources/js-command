@@ -55,5 +55,8 @@
 			},
 			"./src/lib/options/index.mjs"
 		]
+	},
+	"directories": {
+		"src": "./src"
 	}
 }

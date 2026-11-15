@@ -1,22 +1,22 @@
 import Builders, {
 	CommandBuilder,
-	ProgramBuilder
-} from './src/Builders.mjs';
+	ProgramBuilder 
+} from "./src/Builders.mjs"
 import {
 	Command,
 	Program,
-	invoke
-} from './src/Command.mjs';
+	invoke 
+} from "./src/Command.mjs"
 import {
-	CommandHandler
-} from './src/CommandHandler.mjs';
+	CommandHandler 
+} from "./src/CommandHandler.mjs"
 import {
 	Documentation,
-	createDocumentation
-} from './src/Documentation.mjs';
+	createDocumentation 
+} from "./src/Documentation.mjs"
 import {
-	Input
-} from './src/Input.mjs';
+	Input 
+} from "./src/Input.mjs"
 import Options, {
 	CounterOption,
 	OPTION_TYPE,
@@ -24,8 +24,8 @@ import Options, {
 	SwitchOption,
 	ValueOption,
 	VariadicOption,
-	createOption
-} from './src/Options.mjs';
+	createOption 
+} from "./src/Options.mjs"
 import Parameters, {
 	CoercionError,
 	EnumerationParameter,
@@ -34,8 +34,11 @@ import Parameters, {
 	Parameter,
 	StringParameter,
 	ValidationError,
-	createParameter
-} from './src/Parameters.mjs';
+	createParameter 
+} from "./src/Parameters.mjs"
+import {
+	ParsingError 
+} from "./src/ParsingError.mjs"
 import Positionals, {
 	POSITIONAL_TYPE,
 	Positional,
@@ -43,11 +46,12 @@ import Positionals, {
 	PositionalValue,
 	PositionalVariadic,
 	createPositional,
-	createPositionalArgumentContainerProxy
-} from './src/Positionals.mjs';
-import {
-	transformParameterProperty
-} from './src/utilities.mjs';
+	createPositionalArgumentContainerProxy 
+} from "./src/Positionals.mjs"
+import utilities, {
+	factoryChain,
+	transformParameterProperty 
+} from "./src/utilities.mjs"
 export {
 	CommandBuilder,
 	ProgramBuilder,
@@ -76,6 +80,7 @@ export {
 	ValidationError,
 	createParameter,
 	Parameters,
+	ParsingError,
 	POSITIONAL_TYPE,
 	Positional,
 	PositionalArgumentContainer,
@@ -84,8 +89,10 @@ export {
 	createPositional,
 	createPositionalArgumentContainerProxy,
 	Positionals,
-	transformParameterProperty
-};
+	factoryChain,
+	transformParameterProperty,
+	utilities
+}
 export default {
 	CommandBuilder,
 	ProgramBuilder,
@@ -114,6 +121,7 @@ export default {
 	ValidationError,
 	createParameter,
 	Parameters,
+	ParsingError,
 	POSITIONAL_TYPE,
 	Positional,
 	PositionalArgumentContainer,
@@ -122,5 +130,7 @@ export default {
 	createPositional,
 	createPositionalArgumentContainerProxy,
 	Positionals,
-	transformParameterProperty
-};
+	factoryChain,
+	transformParameterProperty,
+	utilities
+}
