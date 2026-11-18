@@ -61,6 +61,29 @@ builder.name('chatbot')
 			console.log ('This program is not really meaningful'),
 	})
 ```
+### Middlewares
+
+Middleware functions can be inserted to alter the `input` argument or add services to the context argument.
+
+```javascript
+function addTranslationServiceMiddleware (input, context) {
+	context.set ('translation', new TranslationService)
+}
+
+ffunction execute (input, context) {
+	const T = context.get('translation')
+	console.log(T.translate (input.text))
+}
+
+const builder = new ProbramBuilder
+builder.option({
+	names: ['text'],
+	parameter: 'text'
+})
+.middlewares([ addTranslationServiceMiddleware ])
+.handler (execute)
+```
+
 ### Exporter to commander.js
 
 For now, this package does not provide a command line parser by itself. It relies on well established parser [Commander.js](https://www.npmjs.com/package/commander)a to for parsing. 
