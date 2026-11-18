@@ -210,8 +210,9 @@ export class Program extends CommandBase {
  * @returns {mixed} Result of the last command handler invocation
  */
 export async function invoke(commands, input) {
+	const context = new Map;
 	const command = commands[commands.length - 1];
-	const args = [input];
+	const args = [input, context];
 	for (const c of commands) {
 		for (const m of c.middlewares) {
 			await m.apply(c, args);
