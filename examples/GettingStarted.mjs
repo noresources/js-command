@@ -43,14 +43,14 @@ function addition (input) {
 	console.log (operands.join(' + '),  '=', value);
 }
 
-function addCommandNameToInput (input) {
+function addCommandNameToContext (input, context) {
 	const name = this.name || 'anonymous';
-	if (!(name in input)) {
-		input[name] = this;
+	if (!context.has(name)) {
+		context.set (name, this);
 	}
 }
 
-function dump (input) {
+function dump (input, context) {
 	console.log('Commands');
 	input.commands.forEach (c => {
 		console.log ('•', c.name);
@@ -66,17 +66,9 @@ function dump (input) {
 		console.log ('+', typeof a, a);
 	}
 	
-	const standard = ['commands', 'options', 'arguments'];
-	Object.keys (input).forEach (name => {
-		if (standard.includes (name)) {
-			return;
-		}
-		let value = input[name];
-		if (typeof value === 'object') {
-			value = value.constructor.name;
-		}
+	for (const [name, value] of context.entries()) {
 		console.log ('User-defined',  name, value);
-	});
+	}
 }
 
 // 1. Describe the program
@@ -138,19 +130,19 @@ builder.name('getting-started')
 'foo';
 
 // Applies to ALL commands
-builder.middlewares([addCommandNameToInput]);
+builder.middlewares([addCommandNameToContext]);
 	
 builder.command ({
 	'names': ['foo'],
 	'handler': dump
 }).command ({
 	'names': ['bar'],
-	'middlewares': [addCommandNameToInput], // Called in bar and baz handlers"
+	'middlewares': [addCommandNameToContext], // Called in bar and baz handlers"
 	'handler': dump
 }).command ({
 	'names': ['baz'],
 	'handler': dump
-}).middlewares([addCommandNameToInput]); // only for baz
+}).middlewares([addCommandNameToContext]); // only for baz
 	
 // 2. Export to Commander.js
 	
