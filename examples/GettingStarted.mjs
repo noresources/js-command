@@ -1,12 +1,10 @@
 'use string';
 
 import {
-	ProgramBuilder
+	ProgramBuilder,
+	parse
 }  from '../index.mjs';
 
-import {
-	createCommand
-} from '../src/commander/adapters.mjs';
 
 // Main command handler
 function main (input) {
@@ -145,9 +143,7 @@ builder.command ({
 }).middlewares([addCommandNameToContext]); // only for baz
 	
 // 2. Export to Commander.js
-	
-const command = createCommand(builder.program);
-command.parse ();
+parse (builder.program);
 
 // 3. Run
 // node GettingStarted.mjs "dear coder"

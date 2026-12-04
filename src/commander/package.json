@@ -1,17 +1,1 @@
-{
-	"name": "@noresources/command/commander",
-	"type": "module",
-	"module": "./index.mjs",
-	"files": [
-		"adapters.mjs",
-		"./index.mjs"
-	],
-	"exports": {
-		".": [
-			{
-				"import": "./index.mjs"
-			},
-			"./index.mjs"
-		]
-	}
-}
+{"name":"@noresources/command/commander","type":"module","module":"./index.mjs","files":["adapters.mjs","./index.mjs"],"exports":{".":[{"import":"./index.mjs"},"./index.mjs"]}}

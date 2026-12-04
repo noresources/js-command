@@ -1,22 +1,22 @@
 import Builders, {
 	CommandBuilder,
-	ProgramBuilder 
-} from "./src/Builders.mjs"
+	ProgramBuilder
+} from './src/Builders.mjs';
 import {
 	Command,
 	Program,
-	invoke 
-} from "./src/Command.mjs"
+	invoke
+} from './src/Command.mjs';
 import {
-	CommandHandler 
-} from "./src/CommandHandler.mjs"
+	CommandHandler
+} from './src/CommandHandler.mjs';
 import {
 	Documentation,
-	createDocumentation 
-} from "./src/Documentation.mjs"
+	createDocumentation
+} from './src/Documentation.mjs';
 import {
-	Input 
-} from "./src/Input.mjs"
+	Input
+} from './src/Input.mjs';
 import Options, {
 	CounterOption,
 	OPTION_TYPE,
@@ -24,8 +24,8 @@ import Options, {
 	SwitchOption,
 	ValueOption,
 	VariadicOption,
-	createOption 
-} from "./src/Options.mjs"
+	createOption
+} from './src/Options.mjs';
 import Parameters, {
 	CoercionError,
 	EnumerationParameter,
@@ -34,11 +34,11 @@ import Parameters, {
 	Parameter,
 	StringParameter,
 	ValidationError,
-	createParameter 
-} from "./src/Parameters.mjs"
+	createParameter
+} from './src/Parameters.mjs';
 import {
-	ParsingError 
-} from "./src/ParsingError.mjs"
+	ParsingError
+} from './src/ParsingError.mjs';
 import Positionals, {
 	POSITIONAL_TYPE,
 	Positional,
@@ -46,12 +46,17 @@ import Positionals, {
 	PositionalValue,
 	PositionalVariadic,
 	createPositional,
-	createPositionalArgumentContainerProxy 
-} from "./src/Positionals.mjs"
+	createPositionalArgumentContainerProxy
+} from './src/Positionals.mjs';
+import parser, {
+	ARGUMENT_SOURCE,
+	createParser,
+	parse
+} from './src/parser.mjs';
 import utilities, {
 	factoryChain,
-	transformParameterProperty 
-} from "./src/utilities.mjs"
+	transformParameterProperty
+} from './src/utilities.mjs';
 export {
 	CommandBuilder,
 	ProgramBuilder,
@@ -89,10 +94,14 @@ export {
 	createPositional,
 	createPositionalArgumentContainerProxy,
 	Positionals,
+	ARGUMENT_SOURCE,
+	createParser,
+	parse,
+	parser,
 	factoryChain,
 	transformParameterProperty,
 	utilities
-}
+};
 export default {
 	CommandBuilder,
 	ProgramBuilder,
@@ -130,7 +139,11 @@ export default {
 	createPositional,
 	createPositionalArgumentContainerProxy,
 	Positionals,
+	ARGUMENT_SOURCE,
+	createParser,
+	parse,
+	parser,
 	factoryChain,
 	transformParameterProperty,
 	utilities
-}
+};

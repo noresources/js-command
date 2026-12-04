@@ -391,8 +391,14 @@ export function createCommand (command, context) {
 	return cmd;
 }
 
+export function parse (descriptor, argv, options) {
+	const command = createCommand(descriptor);
+	return command.parse(argv, options);
+}
+
 export default {
 	createCommand,
 	createOption,
-	createPositional
+	createPositional,
+	parse
 };
