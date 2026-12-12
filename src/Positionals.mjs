@@ -28,7 +28,8 @@ import {
  */
 function parseError (positional, error) {
 	const message = error.constructor.name
-	+ ' when parsing ' + (positional.property || 'positional') + ' ' + positional.type
+	+ ' when parsing ' + (positional.property || 'positional') + ' '
+	+ positional.type + ' argument'
 	+ ' - ' + error.message;
 	throw new ParsingError(message, {
 		'cause': error
