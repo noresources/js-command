@@ -98,6 +98,7 @@ export async function createParser (packageName) {
  * parser successfully executes its duties.
  * @throws {Error} If no suitable parser could be located
  * or instantiated.
+ *  * @throws {CommandLineParsingError} if {args} does not satisfy command definition validation rules.
  */
 export async function parse (descriptor, argv, options) {
 	options = merge ({

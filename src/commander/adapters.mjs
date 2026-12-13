@@ -8,6 +8,7 @@ import {
 	toCamelCase,
 	toKebabCase
 } from '@noresources/core';
+import CommandLineParsingError from '../CommandLineParsingError.mjs';
 import {
 	Command,
 	Program,
@@ -398,6 +399,11 @@ export function createCommand (command, context) {
 
 export function parse (descriptor, argv, options) {
 	const command = createCommand(descriptor);
+	command.exitOverride (function (error) {
+		throw new CommandLineParsingError (error.message, {
+			'cause': error
+		});
+	});
 	return command.parse(argv, options);
 }
 
