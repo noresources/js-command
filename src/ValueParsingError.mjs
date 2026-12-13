@@ -5,6 +5,6 @@
  *
  * @property {Error} cause - The {@CoercionError} or {@link ValidationError} that produces the error.
  */
-export class ParsingError extends Error {}
+export class ValueParsingError extends Error {}
 
-export default ParsingError;
+export default ValueParsingError;

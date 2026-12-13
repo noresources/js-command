@@ -9,8 +9,8 @@ import {
 } from './utilities.mjs';
 
 import {
-	ParsingError
-} from './ParsingError.mjs';
+	ValueParsingError
+} from './ValueParsingError.mjs';
 
 import {
 	Parameter
@@ -31,7 +31,7 @@ function parseError (positional, error) {
 	+ ' when parsing ' + (positional.property || 'positional') + ' '
 	+ positional.type + ' argument'
 	+ ' - ' + error.message;
-	throw new ParsingError(message, {
+	throw new ValueParsingError(message, {
 		'cause': error
 	});
 }

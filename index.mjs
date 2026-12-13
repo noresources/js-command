@@ -36,9 +36,6 @@ import Parameters, {
 	ValidationError,
 	createParameter
 } from './src/Parameters.mjs';
-import {
-	ParsingError
-} from './src/ParsingError.mjs';
 import Positionals, {
 	POSITIONAL_TYPE,
 	Positional,
@@ -48,6 +45,9 @@ import Positionals, {
 	createPositional,
 	createPositionalArgumentContainerProxy
 } from './src/Positionals.mjs';
+import {
+	ValueParsingError
+} from './src/ValueParsingError.mjs';
 import parser, {
 	ARGUMENT_SOURCE,
 	createParser,
@@ -85,7 +85,6 @@ export {
 	ValidationError,
 	createParameter,
 	Parameters,
-	ParsingError,
 	POSITIONAL_TYPE,
 	Positional,
 	PositionalArgumentContainer,
@@ -94,6 +93,7 @@ export {
 	createPositional,
 	createPositionalArgumentContainerProxy,
 	Positionals,
+	ValueParsingError,
 	ARGUMENT_SOURCE,
 	createParser,
 	parse,
@@ -130,7 +130,6 @@ export default {
 	ValidationError,
 	createParameter,
 	Parameters,
-	ParsingError,
 	POSITIONAL_TYPE,
 	Positional,
 	PositionalArgumentContainer,
@@ -139,6 +138,7 @@ export default {
 	createPositional,
 	createPositionalArgumentContainerProxy,
 	Positionals,
+	ValueParsingError,
 	ARGUMENT_SOURCE,
 	createParser,
 	parse,

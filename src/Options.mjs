@@ -5,8 +5,8 @@ import {
 } from './utilities.mjs';
 
 import {
-	ParsingError
-} from './ParsingError.mjs';
+	ValueParsingError
+} from './ValueParsingError.mjs';
 
 
 import {
@@ -34,7 +34,7 @@ function parseError (option, error) {
 	const message = error.constructor.name
 	+ ' when parsing ' + option.property + ' ' + option.type
 	+ ' - ' + error.message;
-	throw new ParsingError(message, {
+	throw new ValueParsingError(message, {
 		'cause': error
 	});
 }
