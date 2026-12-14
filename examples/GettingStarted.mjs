@@ -167,7 +167,13 @@ builder.command ({
 }).middlewares([addCommandNameToContext]); // only for baz
 	
 // 2. Export to Commander.js
-parse (builder.program);
+parse (builder.program).catch (error => {
+	if (error.constructor.name == 'CommandLineParsingError') {
+		console.error ('Invalid command line', error.message);
+		return;
+	}
+	throw error;
+});
 
 // 3. Run
 // node GettingStarted.mjs "dear coder"
