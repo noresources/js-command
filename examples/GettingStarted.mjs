@@ -15,6 +15,18 @@ function main (input) {
 	}
 	
 	console.log (input.options.messagePrefix, input.arguments[0]);
+	if (input.arguments.notMandatory) {
+		console.log ('', input.arguments.notMandatory);
+	}
+	// The last set of arguments does not have property.
+	// This is a yay to get it.
+	const array = Array.from (input.arguments);
+	if (array.length <= 2) {
+		return;
+	}
+	array.splice (0, 2);
+	console.log ('', '', array.join(' - '));
+	
 }
 
 function addition (input) {
@@ -97,7 +109,19 @@ builder.name('getting-started')
 			'minLength': 4,
 			'maxLength': 16
 		}
-	}).handler (main) // The main program handler
+	}).positional ({
+		'property': 'notMandatory',
+		'required': false,
+		'documentation': 'an optional argument',
+		'parameter': {
+			'type': 'string',
+			'hint': 'additional-text'
+		}
+	}).positional ({
+		'documentation': 'Even more optional',
+		'parameters': 'string'
+	})
+	.handler (main) // The main program handler
 	.command ({
 		'names': ['addition', 'add'], // First name is the main name, others are aliases
 		// Options can also be declared here

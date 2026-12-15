@@ -86,7 +86,10 @@ function commandHandler() {
 			const p = positionals[i];
 			let a = array[i];
 			
-			if (p.type == POSITIONAL_TYPE.VALUE) {
+			if (typeof a === 'undefined') {
+				// commander.js sets optional single value arguments to undefined
+				a = [];
+			} else if (p.type == POSITIONAL_TYPE.VALUE) {
 				try {
 					a = p.parse (a);
 				} catch (error) {
@@ -110,7 +113,9 @@ function commandHandler() {
 				'values': Array.isArray(a) ? a : [a]
 			});
 		}
-	}
+		
+		
+	} // positional arguments dispatching
 	
 	input.arguments = createPositionalArgumentContainerProxy(positionals, dispatched, {
 		'dispatched': true
