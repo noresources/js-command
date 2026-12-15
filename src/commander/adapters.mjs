@@ -37,12 +37,17 @@ function optionLabel (option) {
 /**
  * @private
  */
-function copyContext (context) {
+function makeContext (context) {
 	const ctx = {
 		'names': [],
 		'properties': new Map(),
 		'commands': []
 	};
+	if (!context) {
+		return ctx;
+	}
+	
+	ctx.parent = context;
 	
 	if (context.names) {
 		context.names.forEach (n => {
@@ -153,7 +158,15 @@ function commandHandler() {
 		input.options[name] = value;
 	}
 
-	return invoke (this.commands, input);
+	const r = invoke (this.commands, input);
+	return Promise.resolve (r)
+		.then (returnValue => {
+			let context = this;
+			while (typeof context === 'object' && typeof context.returnValue === 'undefined') {
+				context.returnValue = returnValue;
+				context = context.parent;
+			}
+		});
 }
 
 /**
@@ -357,9 +370,7 @@ export function createPositional (positional) {
  */
 export function createCommand (command, context) {
 	if (!(typeof context == 'object' && context)) {
-		context = {
-			'commands': []
-		};
+		context = makeContext();
 	}
 	
 	context.commands.push(command);
@@ -385,7 +396,7 @@ export function createCommand (command, context) {
 	});
 
 	command.commands.forEach (c => {
-		const ctx = copyContext (context);
+		const ctx = makeContext (context);
 		cmd.addCommand( createCommand(c, ctx) );
 	});
 
@@ -398,13 +409,15 @@ export function createCommand (command, context) {
 }
 
 export function parse (descriptor, argv, options) {
-	const command = createCommand(descriptor);
+	const context = makeContext();
+	const command = createCommand(descriptor, context);
 	command.exitOverride (function (error) {
 		throw new CommandLineParsingError (error.message, {
 			'cause': error
 		});
 	});
-	return command.parse(argv, options);
+	return command.parseAsync(argv, options)
+		.then (() => context.returnValue);
 }
 
 export default {
