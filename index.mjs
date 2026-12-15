@@ -11,6 +11,9 @@ import {
 	CommandHandler
 } from './src/CommandHandler.mjs';
 import {
+	CommandLineParsingError
+} from './src/CommandLineParsingError.mjs';
+import {
 	Documentation,
 	createDocumentation
 } from './src/Documentation.mjs';
@@ -65,6 +68,7 @@ export {
 	Program,
 	invoke,
 	CommandHandler,
+	CommandLineParsingError,
 	Documentation,
 	createDocumentation,
 	Input,
@@ -110,6 +114,7 @@ export default {
 	Program,
 	invoke,
 	CommandHandler,
+	CommandLineParsingError,
 	Documentation,
 	createDocumentation,
 	Input,
