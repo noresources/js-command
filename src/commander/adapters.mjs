@@ -97,10 +97,11 @@ function commandHandler() {
 				a = [];
 			} else if (p.type == POSITIONAL_TYPE.VALUE) {
 				try {
-					a = p.parse (a);
-				} catch (error) {
-					console.error (error.message);
-					return 1;
+					a = p.parse (a);a = p.parse (a);
+				} catch (cause) {
+					throw new CommandLineParsingError(cause.message, {
+						cause
+					});
 				}
 			} else if (p.type == POSITIONAL_TYPE.VARIADIC) {
 				if (!Array.isArray(a)) {
@@ -108,9 +109,10 @@ function commandHandler() {
 				}
 				try {
 					a = a.map(v => p.parse(v));
-				} catch (error) {
-					console.error (error.message);
-					return 1;
+				} catch (cause) {
+					throw new CommandLineParsingError(cause.message, {
+						cause
+					});
 				}
 			}
 			
@@ -139,9 +141,8 @@ function commandHandler() {
 			value.forEach (v => {
 				try {
 					v = option.parse (v);
-				} catch (error) {
-					console.error (error.message);
-					return 1;
+				} catch (cause) {
+					throw new CommandLineParsingError(cause.message, {cause});
 				}
 				list.push(v);
 			});
@@ -149,9 +150,8 @@ function commandHandler() {
 		} else {
 			try {
 				value = option.parse (value);
-			} catch (error) {
-				console.error (error.message);
-				return 1;
+			} catch (cause) {
+				throw new CommandLineParsingError(cause.message, {cause});
 			}
 		}
 
@@ -408,14 +408,28 @@ export function createCommand (command, context) {
 	return cmd;
 }
 
+function parseErrorHandler (error) {
+	if (error.exitCode === 0) {
+		return;
+	}
+	throw new CommandLineParsingError (error.message, {
+		'cause': error,
+		'code': error.exitCode
+	});
+}
+
+function silentWrite () {
+	return;
+}
+
 export function parse (descriptor, argv, options) {
 	const context = makeContext();
 	const command = createCommand(descriptor, context);
-	command.exitOverride (function (error) {
-		throw new CommandLineParsingError (error.message, {
-			'cause': error
-		});
+	command.exitOverride (parseErrorHandler);
+	command.configureOutput({
+		'writeErr': silentWrite
 	});
+	
 	return command.parseAsync(argv, options)
 		.then (() => context.returnValue);
 }
