@@ -32,6 +32,11 @@ function main (input) {
 function addition (input) {
 	let value = input.options.initial;
 	const operands = [value];
+	
+	// verbose is an option from main program
+	if (input.options.verbose) {
+		console.log ('This command demonstrates the use of input.arguments iterator.');
+	}
 		
 	// Use Input.arguments as an array
 	for (let a of input.arguments) {
@@ -63,7 +68,12 @@ function addCommandNameToContext (input, context) {
 function dump (input, context) {
 	console.log('Commands');
 	input.commands.forEach (c => {
-		console.log ('•', c.name);
+		let text = c.name;
+		if (input.options.verbose && c.documentation) {
+			text += ': ' + c.documentation.toString();
+		}
+			
+		console.log ('•', text);
 	});
 	
 	console.log ('Options');
@@ -156,6 +166,7 @@ builder.middlewares([addCommandNameToContext]);
 	
 builder.command ({
 	'names': ['foo'],
+	'documentation': 'The first level of a command subtree',
 	'handler': dump
 }).command ({
 	'names': ['bar'],
@@ -163,6 +174,7 @@ builder.command ({
 	'handler': dump
 }).command ({
 	'names': ['baz'],
+	'documentation': 'The leaf of the command subtree',
 	'handler': dump
 }).middlewares([addCommandNameToContext]); // only for baz
 	
