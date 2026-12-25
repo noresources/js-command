@@ -182,6 +182,7 @@ builder.command ({
 parse (builder.program).catch (error => {
 	if (error.constructor.name == 'CommandLineParsingError') {
 		console.error ('Invalid command line', error.message);
+		process.exit (error.code);
 		return;
 	}
 	throw error;
