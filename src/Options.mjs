@@ -430,6 +430,12 @@ export class VariadicOption extends Option {
 		}, options);
 
 		assertType(options.min, 'number', 'options.min');
+		if (!Number.isInteger(options.min)) {
+			throw new TypeError('options.min is not an integer');
+		}
+		if (options.min < 0) {
+			throw new RangeError ('options.min must be greater or equal than 0');
+		}
 		assertTypes (options.parameters, ['undefined', Parameter], 'options.parameters');
 
 		super (options);
@@ -446,14 +452,10 @@ export class VariadicOption extends Option {
 	}
 
 	/**
-	 * Parses the input values, collecting them and
-	 * ensuring each value adheres to the rules defined
-	 * in the Parameter descriptor.
+	 * Parses a value intended to be added to the variadic option value list.
 	 *
-	 * @param {Array<mixed>} value - The array of raw values
-	 * provided by the command line.
-	 * @returns {Array<mixed>} The array of values after
-	 * successful coercion and validation.
+	 * @param {mixed} value - The value to parse
+	 * @returns {mixed} The value after successful coercion and validation.
 	 */
 	parse (value) {
 		if (!(this.parameters instanceof Parameter)) {
