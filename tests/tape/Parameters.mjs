@@ -84,6 +84,11 @@ test ('Factory', function (t) {
 				'value': 3.9,
 				'coerced': 3,
 				'result': true // Coercion handles it, validation doesn't check decimals
+			}, {
+				'value': 'a string',
+				'error': {
+					'name': 'CoercionError'
+				}
 			}]
 		},
 		{
